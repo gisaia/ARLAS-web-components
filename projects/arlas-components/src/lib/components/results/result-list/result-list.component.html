@@ -153,14 +153,14 @@
         @for (rowItem of items; track $index) {
           @let id = rowItem.identifier;
           @if (resultMode === ModeEnum.list) {
-            <tr arlas-result-item [activatedActionsPerItem]="activatedActionsPerItem" [id]="id"
-              class="resultlist__body--item-hover-{{rowItem.ishighLight}}" [options]="options"
+            <tr #item arlas-result-item [activatedActionsPerItem]="activatedActionsPerItem" [id]="id"
+              class="resultlist__body--item-hover-{{rowItem.ishighLight}} expandable" [options]="options"
               (mouseenter)="onEnterItem(rowItem)" (mouseleave)="onLeaveItem(rowItem)"
               [idFieldName]="fieldsConfiguration.idFieldName" [tableWidth]="tableWidth" [rowItem]="rowItem"
               [useColorService]="useColorService" [cellBackgroundStyle]="cellBackgroundStyle" [keysToColors]="keysToColors"
               [colorsSaturationWeight]="colorsSaturationWeight" [detailedDataRetriever]="detailedDataRetriever"
               [selectedItems]="selectedItems" (selectedItemsEvent)="setSelectedItems($event)"
-              (actionOnItemEvent)="triggerActionOnItem($event)">
+              (actionOnItemEvent)="triggerActionOnItem($event)" (click)="openDetail(item)">
             </tr>
             @if (rowItem.isDetailToggled) {
               <tr arlas-result-detailed-item class="resultlist__body--detailed-item"
