@@ -18,6 +18,7 @@
  */
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AwcColorGeneratorLoader, ColorGeneratorLoader } from 'arlas-web-components';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ResultsDemoComponent } from './results-demo.component';
 
@@ -27,7 +28,13 @@ describe('ResultsDemoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ResultsDemoComponent]
+      imports: [ResultsDemoComponent],
+      providers: [
+        {
+          provide: ColorGeneratorLoader,
+          useClass: AwcColorGeneratorLoader
+        }
+      ]
     }).compileComponents();
   });
 

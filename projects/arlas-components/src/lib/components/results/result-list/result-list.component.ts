@@ -1119,4 +1119,13 @@ export class ResultListComponent implements OnInit, DoCheck, OnChanges, AfterVie
       }
     }
   }
+
+  /**
+   * Expend item detail
+   * @param item
+   * @protected
+   */
+  protected openDetail(item: ResultItemComponent) {
+    item.toggle();
+  }
 }
