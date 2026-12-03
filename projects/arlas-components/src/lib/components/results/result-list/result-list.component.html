@@ -154,7 +154,7 @@
           @let id = rowItem.identifier;
           @if (resultMode === ModeEnum.list) {
             <tr #item arlas-result-item [activatedActionsPerItem]="activatedActionsPerItem" [id]="id"
-              class="resultlist__body--item-hover-{{rowItem.ishighLight}} expendable" [options]="options"
+              class="resultlist__body--item-hover-{{rowItem.ishighLight}} expandable" [options]="options"
               (mouseenter)="onEnterItem(rowItem)" (mouseleave)="onLeaveItem(rowItem)"
               [idFieldName]="fieldsConfiguration.idFieldName" [tableWidth]="tableWidth" [rowItem]="rowItem"
               [useColorService]="useColorService" [cellBackgroundStyle]="cellBackgroundStyle" [keysToColors]="keysToColors"

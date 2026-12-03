@@ -143,7 +143,7 @@ export class ResultItemComponent extends ItemComponent implements OnInit {
 
   // Detailed data is retrieved when the row is toggled for the first time
   public toggle() {
-    if(this.detailedDataRetriever.detailsConfig?.length === 0){
+    if (this.detailedDataRetriever.detailsConfig?.length === 0) {
       return;
     }
 
@@ -153,7 +153,7 @@ export class ResultItemComponent extends ItemComponent implements OnInit {
     this.rowItem.isDetailToggled = !this.rowItem.isDetailToggled;
   }
 
-  public selectItem(e?: Event){
+  public selectItem(e?: Event) {
     e.stopPropagation();
     this.setSelectedItem();
   }
