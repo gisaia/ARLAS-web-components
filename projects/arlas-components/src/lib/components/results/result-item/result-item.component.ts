@@ -20,9 +20,7 @@
 import { Component, computed, input, Input, OnInit, Output } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { MatTooltip } from '@angular/material/tooltip';
-import { marker } from '@colsen1991/ngx-translate-extract-marker';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
 import { FormatNumberPipe } from '../../../pipes/format-number/format-number.pipe';
 import { BuildItemFieldPipe, buildTableItemField } from '../../../pipes/get-item-data-value/get-item-data-value.pipe';
@@ -40,18 +38,10 @@ import { Action, ElementIdentifier, ItemDataType, ResultListOptions } from '../u
   selector: '[arlas-result-item]',
   templateUrl: './result-item.component.html',
   styleUrls: ['./result-item.component.scss'],
-  imports: [MatIconButton, MatIcon, ResultActionsComponent, MatTooltip, TranslatePipe, FormatNumberPipe, BuildItemFieldPipe]
+  imports: [MatIconButton, MatIcon, ResultActionsComponent, FormatNumberPipe, BuildItemFieldPipe]
 })
 export class ResultItemComponent extends ItemComponent implements OnInit {
 
-  /**
-   * @constant
-   */
-  public HIDE_DETAILS = marker('Hide details');
-  /**
-   * @constant
-   */
-  public SHOW_DETAILS = marker('Show details');
   public CellBackgroundStyleEnum = CellBackgroundStyleEnum;
 
   /**
@@ -136,7 +126,6 @@ export class ResultItemComponent extends ItemComponent implements OnInit {
    */
   @Output() public selectedItemPositionEvent: Subject<Item> = new Subject<Item>();
 
-  public isDetailToggled = false;
   public colors: Record<string, { color: string; textColor: string; }> = {};
   protected identifier = computed(() => this.rowItem().identifier);
 
@@ -155,12 +144,20 @@ export class ResultItemComponent extends ItemComponent implements OnInit {
    * Detailed data is retrieved when the row is toggled for the first time
    */
   public toggle() {
-    if (this.rowItem().isDetailToggled === false) {
+    if (this.detailedDataRetriever().detailsConfig?.length === 0) {
+      return;
+    }
+
+    if (!this.rowItem().isDetailToggled) {
       this.retrieveAdditionalInfo(this.detailedDataRetriever(), this.rowItem());
     }
     this.rowItem().isDetailToggled = !this.rowItem().isDetailToggled;
   }
 
+  public selectItem(e?: Event) {
+    e?.stopPropagation();
+    this.setSelectedItem();
+  }
   // Update the list of the selected items
   public setSelectedItem() {
     super.setSelectedItem(this.rowItem().isChecked, this.identifier(), this.selectedItems);

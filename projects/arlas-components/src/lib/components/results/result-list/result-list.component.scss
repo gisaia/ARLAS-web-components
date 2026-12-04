@@ -448,3 +448,9 @@ tr {
     transform: scale(-1);
   }
 }
+
+.expandable {
+  &:hover {
+    cursor: pointer;
+  }
+}

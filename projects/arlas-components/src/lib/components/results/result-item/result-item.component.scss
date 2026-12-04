@@ -77,19 +77,3 @@
     justify-content: center;
   }
 }
-
-.resultitem__cell__toggle__button {
-  --mat-icon-button-touch-target-size: var(--arlas-sys-content-icon-size);
-  --mat-icon-button-state-layer-size: var(--arlas-sys-content-icon-size);
-  background: var(--mat-sys-surface-variant);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-
-  &--icon {
-    font-size: var(--arlas-sys-content-icon-size);
-    width: var(--arlas-sys-content-icon-size);
-    height: var(--arlas-sys-content-icon-size);
-  }
-}
