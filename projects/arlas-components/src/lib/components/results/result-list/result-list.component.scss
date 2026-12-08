@@ -18,6 +18,7 @@
  */
 @use "../utils/resizable-column";
 
+
 .resultlist__header {
   text-align: center;
   height: 25px;
@@ -398,5 +399,6 @@ tr {
 .expandable {
   &:hover {
     cursor: pointer;
+    background: var(--arlas-resultilist-border-color);
   }
 }
