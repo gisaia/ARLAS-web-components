@@ -1,0 +1,131 @@
+{
+    "item": {
+        "type": "Feature",
+        "stac_version": "1.1.0",
+        "stac_extensions": [
+            "https://stac-extensions.github.io/eo/v1.1.0/schema.json"
+        ],
+        "id": "S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205",
+        "collection": "sentinel-2-l2a",
+        "bbox": [
+            1.35,
+            43.55,
+            1.55,
+            43.68
+        ],
+        "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+                [
+                    [
+                        1.35,
+                        43.55
+                    ],
+                    [
+                        1.55,
+                        43.55
+                    ],
+                    [
+                        1.55,
+                        43.68
+                    ],
+                    [
+                        1.35,
+                        43.68
+                    ],
+                    [
+                        1.35,
+                        43.55
+                    ]
+                ]
+            ]
+        },
+        "properties": {
+            "datetime": "2026-08-12T10:30:21Z",
+            "title": "Sentinel-2A L2A - T31TCJ (2026-08-12)",
+            "constellation": "sentinel-2",
+            "platform": "sentinel-2a",
+            "instruments": [
+                "msi"
+            ],
+            "gsd": 10,
+            "eo:cloud_cover": 4.2
+        },
+        "links": [
+            {
+                "rel": "self",
+                "type": "application/geo+json",
+                "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205"
+            },
+            {
+                "rel": "collection",
+                "type": "application/json",
+                "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a"
+            },
+            {
+                "rel": "root",
+                "type": "application/json",
+                "href": "https://example.arlas.io/stac/"
+            }
+        ],
+        "assets": {
+            "thumbnail": {
+                "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205/thumbnail.png",
+                "type": "image/png",
+                "title": "Thumbnail",
+                "roles": [
+                    "thumbnail"
+                ]
+            },
+            "overview": {
+                "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205/quicklook.png",
+                "type": "image/png",
+                "title": "Quicklook overview",
+                "roles": [
+                    "overview"
+                ]
+            }
+        }
+    },
+    "visualisations": [
+        {
+            "name": "True Color (B04/B03/B02)",
+            "description": "Natural color RGB composite using red, green, and blue spectral bands.",
+            "default": true,
+            "dataGroups": [
+                {
+                    "name": "sentinel-2-rgb",
+                    "protocol": "cog",
+                    "visualisationUrl": "https://example.arlas.io/titiler/stac/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?url=https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205&assets=red&assets=green&assets=blue&rescale=0,3000",
+                    "filters": []
+                }
+            ]
+        },
+        {
+            "name": "False Color Infrared (B08/B04/B03)",
+            "description": "Near-infrared composite highlighting vegetation vigor and biomass.",
+            "default": false,
+            "dataGroups": [
+                {
+                    "name": "sentinel-2-fcir",
+                    "protocol": "cog",
+                    "visualisationUrl": "https://example.arlas.io/titiler/stac/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?url=https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205&assets=nir&assets=red&assets=green&rescale=0,3500",
+                    "filters": []
+                }
+            ]
+        },
+        {
+            "name": "NDVI",
+            "description": "Normalized Difference Vegetation Index computed from NIR and Red bands.",
+            "default": false,
+            "dataGroups": [
+                {
+                    "name": "sentinel-2-ndvi",
+                    "protocol": "cog",
+                    "visualisationUrl": "https://example.arlas.io/titiler/stac/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?url=https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205&expression=(nir-red)/(nir+red)&rescale=-1,1&colormap_name=rdylgn",
+                    "filters": []
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.arlas.io/web-components/comparison-state/v1.schema.json",
+  "title": "ComparisonState",
+  "description": "A serialisable state of an imaging visualisation comparison session.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "layout": {
+      "type": "string",
+      "enum": ["side-by-side", "swipe", "three-columns", "grid-2x2"],
+      "default": "side-by-side"
+    },
+    "globalOpacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 100
+    },
+    "sidebarOpen": {
+      "type": "boolean",
+      "default": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/itemRef"
+      },
+      "uniqueItems": true,
+      "description": "Exhaustive ordered list of items (identifier and collection) present in the left assignment sidebar during the session."
+    },
+    "itemAssignments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/itemAssignment"
+      },
+      "uniqueItems": true,
+      "default": [],
+      "description": "Per-item panel assignments and assignment modes."
+    },
+    "panelVisualizations": {
+      "type": "object",
+      "properties": {
+        "P1": { "type": ["string", "null"] },
+        "P2": { "type": ["string", "null"] },
+        "P3": { "type": ["string", "null"] },
+        "P4": { "type": ["string", "null"] }
+      },
+      "default": {}
+    },
+    "view": {
+      "$ref": "#/$defs/viewState"
+    }
+  },
+  "$defs": {
+    "panelId": {
+      "type": "string",
+      "enum": ["P1", "P2", "P3", "P4"]
+    },
+    "itemRef": {
+      "type": "object",
+      "required": ["id", "collection"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collection": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "itemAssignment": {
+      "type": "object",
+      "required": ["id", "collection"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["single", "multi"],
+          "default": "single"
+        },
+        "panels": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/panelId" },
+          "uniqueItems": true,
+          "maxItems": 4,
+          "default": []
+        }
+      }
+    },
+    "viewState": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "number", "minimum": -180, "maximum": 180 },
+            { "type": "number", "minimum": -90, "maximum": 90 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "bearing": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "default": 0
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 85,
+          "default": 0
+        },
+        "terrain3d": {
+          "type": "boolean",
+          "default": false
+        },
+        "basemapName": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

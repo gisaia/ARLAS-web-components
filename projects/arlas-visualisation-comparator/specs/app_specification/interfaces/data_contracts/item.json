@@ -1,0 +1,88 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/eo/v1.1.0/schema.json"
+  ],
+  "id": "S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205",
+  "collection": "sentinel-2-l2a",
+  "bbox": [
+    1.35,
+    43.55,
+    1.55,
+    43.68
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          1.35,
+          43.55
+        ],
+        [
+          1.55,
+          43.55
+        ],
+        [
+          1.55,
+          43.68
+        ],
+        [
+          1.35,
+          43.68
+        ],
+        [
+          1.35,
+          43.55
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "datetime": "2026-08-12T10:30:21Z",
+    "title": "Sentinel-2A L2A - T31TCJ (2026-08-12)",
+    "constellation": "sentinel-2",
+    "platform": "sentinel-2a",
+    "instruments": [
+      "msi"
+    ],
+    "gsd": 10,
+    "eo:cloud_cover": 4.2
+  },
+  "links": [
+    {
+      "rel": "self",
+      "type": "application/geo+json",
+      "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205"
+    },
+    {
+      "rel": "collection",
+      "type": "application/json",
+      "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a"
+    },
+    {
+      "rel": "root",
+      "type": "application/json",
+      "href": "https://example.arlas.io/stac/"
+    }
+  ],
+  "assets": {
+    "thumbnail": {
+      "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205/thumbnail.png",
+      "type": "image/png",
+      "title": "Thumbnail",
+      "roles": [
+        "thumbnail"
+      ]
+    },
+    "overview": {
+      "href": "https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205/quicklook.png",
+      "type": "image/png",
+      "title": "Quicklook overview",
+      "roles": [
+        "overview"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+    {
+        "name": "True Color (B04/B03/B02)",
+        "description": "Natural color RGB composite using red, green, and blue spectral bands.",
+        "default": true,
+        "dataGroups": [
+            {
+                "name": "sentinel-2-rgb",
+                "protocol": "cog",
+                "visualisationUrl": "https://example.arlas.io/titiler/stac/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?url=https://example.arlas.io/stac/collections/sentinel-2-l2a/items/S2A_MSIL2A_20260812T103021_N0510_R108_T31TCJ_20260812T141205&assets=red&assets=green&assets=blue&rescale=0,3000",
+                "filters": []
+            }
+        ]
+    }
