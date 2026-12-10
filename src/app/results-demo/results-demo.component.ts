@@ -20,14 +20,17 @@
 import { Component, OnInit, signal, ViewChild } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatSidenav, MatSidenavContainer } from '@angular/material/sidenav';
-import { from, Observable } from 'rxjs';
-import { Column } from '../../../projects/arlas-components/src/lib/components/results/model/column';
-import { ResultListComponent } from '../../../projects/arlas-components/src/lib/components/results/result-list/result-list.component';
-import { ModeEnum } from '../../../projects/arlas-components/src/lib/components/results/utils/enumerations/modeEnum';
-import { SortEnum } from '../../../projects/arlas-components/src/lib/components/results/utils/enumerations/sortEnum';
 import {
-  Action, FieldsConfiguration, ItemDataType, ResultListOptions
-} from '../../../projects/arlas-components/src/lib/components/results/utils/results.utils';
+  Action,
+  Column,
+  FieldsConfiguration,
+  ItemDataType,
+  ModeEnum,
+  ResultListComponent,
+  ResultListOptions,
+  SortEnum
+} from 'arlas-web-components';
+import { from, Observable } from 'rxjs';
 import { DetailedDataRetrieverImp } from './utils/detailed-data-retriever';
 
 

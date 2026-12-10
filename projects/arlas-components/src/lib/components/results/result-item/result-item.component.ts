@@ -20,9 +20,7 @@
 import { Component, Input, OnInit, Output } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { MatTooltip } from '@angular/material/tooltip';
-import { marker } from '@colsen1991/ngx-translate-extract-marker';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
 import { FormatNumberPipe } from '../../../pipes/format-number/format-number.pipe';
 import { ArlasColorService } from '../../../services/color.generator.service';
@@ -39,18 +37,10 @@ import { Action, ElementIdentifier, ResultListOptions } from '../utils/results.u
   selector: '[arlas-result-item]',
   templateUrl: './result-item.component.html',
   styleUrls: ['./result-item.component.scss'],
-  imports: [MatIconButton, MatIcon, ResultActionsComponent, MatTooltip, TranslatePipe, FormatNumberPipe]
+  imports: [MatIconButton, MatIcon, ResultActionsComponent, FormatNumberPipe]
 })
 export class ResultItemComponent extends ItemComponent implements OnInit {
 
-  /**
-   * @constant
-   */
-  public HIDE_DETAILS = marker('Hide details');
-  /**
-   * @constant
-   */
-  public SHOW_DETAILS = marker('Show details');
   public CellBackgroundStyleEnum = CellBackgroundStyleEnum;
 
   /**
@@ -134,8 +124,6 @@ export class ResultItemComponent extends ItemComponent implements OnInit {
    */
   @Output() public selectedItemPositionEvent: Subject<Item> = new Subject<Item>();
 
-  public isDetailToggled = false;
-  public detailedData = '';
   public actions;
   public colors = {};
   protected identifier: string;
@@ -155,12 +143,20 @@ export class ResultItemComponent extends ItemComponent implements OnInit {
 
   // Detailed data is retrieved when the row is toggled for the first time
   public toggle() {
+    if (this.detailedDataRetriever.detailsConfig?.length === 0) {
+      return;
+    }
+
     if (this.rowItem.isDetailToggled === false) {
       this.retrieveAdditionalInfo(this.detailedDataRetriever, this.rowItem);
     }
     this.rowItem.isDetailToggled = !this.rowItem.isDetailToggled;
   }
 
+  public selectItem(e?: Event) {
+    e.stopPropagation();
+    this.setSelectedItem();
+  }
   // Update the list of the selected items
   public setSelectedItem() {
     super.setSelectedItem(this.rowItem.isChecked, this.identifier, this.selectedItems);
@@ -168,7 +164,9 @@ export class ResultItemComponent extends ItemComponent implements OnInit {
     // Emit to the result list the fact that this checkbox has changed in order to notify the correspondant one in grid mode
     this.selectedItemsEvent.next(this.selectedItems);
   }
-  public determinateItem() {
+
+  public determinateItem(e: Event) {
+    e.stopPropagation();
     this.rowItem.isChecked = true;
     this.rowItem.isindeterminated = false;
     this.selectedItems.add(this.identifier);
