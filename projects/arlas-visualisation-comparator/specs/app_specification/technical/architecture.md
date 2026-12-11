@@ -19,7 +19,7 @@
 
 ### 1.3 Reused ARLAS Components (`arlas-components`)
 * **ARLAS visualisation selection modal**: reused for each active panel from the union of pre-resolved visualisations provided on the items in its group, indicating partial compatibilities.
-* **Colour-scale legend component with value on *hover***: reused on each active panel to display the palette, bounds/units of the current visualisation, and the synchronised radiometric readout at the cursor position.
+* **Colour-scale legend component with value on *hover***: reused inside each active panel's unified corner overlay (when applicable to the active visualisation and toggled visible by the user) to display the palette, bounds/units of the current visualisation, and the synchronised radiometric readout at the cursor position.
 * **Basemap selector (`BasemapComponent`)**: reused within the single shared cartographic control block to synchronously control the basemap across all active panels.
 
 ---
@@ -70,7 +70,7 @@ flowchart TB
 ```
 
 ### 2.1 Autonomy and Session Lifecycle Isolation
-The comparison view runs full-screen in a standalone manner, agnostic of the calling screen (FR-01). Session state and cartographic orchestration services are provided at the view's root level (not as global singletons): they are created on open by the component and completely destroyed on close, guaranteeing no memory leaks or residual state between two successive sessions.
+The comparison view runs full-screen in a standalone manner, agnostic of the calling screen. Session state and cartographic orchestration services are provided at the view's root level (not as global singletons): they are created on open by the component and completely destroyed on close, guaranteeing no memory leaks or residual state between two successive sessions.
 
 ### 2.2 Strict Separation of Responsibilities (Smart / Dumb / Pure Logic)
 * **Containers (*Smart*)**: limited in number, they orchestrate the major screen areas (overall view, sidebar, map area, individual panel) and are the only ones permitted to interact with the session store and cartographic services.
@@ -89,7 +89,7 @@ High-frequency external events (continuous camera movements, cursor hover, swipe
 
 ### 3.1 Panel Lifecycle and Deterministic Business Rules
 
-Each active panel follows an explicit state lifecycle driving the display of its header, legend, and status indicators:
+Each active panel follows an explicit state lifecycle driving the display of its unified corner overlay (metadata and attached optional user-toggleable legend) and status indicators:
 
 ```mermaid
 stateDiagram-v2
@@ -109,11 +109,11 @@ stateDiagram-v2
 ```
 
 * **Client independence:** sorting and temporal formatting/grouping are exclusively in UTC to the minute (DD/MM/YYYY HH:mm UTC).  
-* **Strict calculation on displayed items:** a panel's header metadata (constellations, arithmetic mean date, conditional time range) and identification of the topmost item for the hover readout take into account only items that are compatible with the active visualisation and actually loaded without error.
+* **Strict calculation on displayed items:** a panel's header metadata (constellations, arithmetic mean date, conditional time range tooltip on mean date hover) and identification of the topmost item for the hover readout take into account only items that are compatible with the active visualisation and actually loaded without error.
 
 ### 3.2 Synchronised Cartographic Orchestration
 * **Continuous loop-free synchronisation**: any navigation action on a panel or via the single shared control block immediately replicates the camera (centre, zoom, bearing, pitch), basemap, and 3D terrain activation across all other active panels, with a locking mechanism preventing any infinite feedback loop.
-* **Formal exclusion of Globe mode**: flat Web Mercator projection is enforced at initialisation and reapplied on every basemap style change (FR-15).
+* **Formal exclusion of Globe mode**: flat Web Mercator projection is enforced at initialisation and reapplied on every basemap style change.
 * **Differential management of raster stacks and footprint**:
   * Compatible item layers within a panel are stacked deterministically from oldest (bottom) to newest (top) beneath a dedicated anchor, while the footprint highlight layer shown on hovering a sidebar card always remains on top of all panels (including empty ones).
   * Adjusting the global opacity slider acts directly on the rendering property of existing layers without ever destroying or reloading network sources.
@@ -124,7 +124,7 @@ stateDiagram-v2
 
 #### Comparison View Inputs and Outputs
 * **Inputs provided by the calling application**:
-  * the list of items to compare with their visualisations, (example provided in [`visualisable_item.json`](../interfaces/data_contracts/visualisable_item.json));
+  * the list of items to compare with their visualisations: [`visualisable_item.json`](../interfaces/data_contracts/visualisable_item.json) and [`item.json`](../interfaces/data_contracts/item.json) are reference data examples that may serve as the basis for constructing an input item, rather than its exact schema—the input item is a subset of properties from `item.json`, keeping only what is necessary (`id`, `geometry`, `bbox`, `cloud cover`, `datetime`, `constellation`, `satellite`, `thumbnail` asset URL, and COG URL);
   * the catalogue of available basemaps (with designation of the default basemap) (example provided in [`basemap.json`](../interfaces/data_contracts/basemap.json));
   * the optional configuration of the 3D terrain (DTM) source (example provided in [`terrain.json`](../interfaces/data_contracts/terrain.json));
   * an optional initial comparison state to restore (format specification provided in [`comparison_state.schema.json`](../interfaces/data_contracts/comparison_state.schema.json));
@@ -136,11 +136,11 @@ stateDiagram-v2
   * the view close event.
 
 #### Conceptual Structure of an Item and Its Visualisations
-* **Comparison item**: unique identifier, collection, exact footprint geometry (for highlighting and hover inclusion testing) and bounding box (for quick framing), UTC acquisition date/time, constellation, optional descriptive metadata (sensor, cloud cover, or pre-built ARLAS card model), preview thumbnail, and default visualisation identifier. (example provided in [`item.json`](../interfaces/data_contracts/item.json));
+* **Comparison item**: subset of properties extracted from a source item (reference source example provided in [`item.json`](../interfaces/data_contracts/item.json)), keeping only the required fields: unique identifier, exact footprint geometry (for highlighting and hover inclusion testing), bounding box (`bbox`, for quick framing), UTC acquisition `datetime`, `constellation`, `satellite`, `cloud cover`, `thumbnail` asset URL, and COG URL;
 * **Visualisation descriptor (pre-resolved per item)**: (example provided in [`visualisation.json`](../interfaces/data_contracts/visualisation.json));.
 
 #### Serialisable Comparison State Contract and Opening Tolerance
 * **Serialised state contents**: schema version number, active layout, global opacity, expanded/collapsed state of the sidebar, ordered list of session item identifiers and their collection, per-item assignments and modes (`Single-choice` / `Multi-panel`), active visualisation of each panel, and synchronised map view parameters (centre, zoom, bearing, pitch, 3D terrain activation, basemap identifier).
-* **Non-blocking tolerance policy (FR-38)**: all fields of the provided state are optional. A missing, out-of-bounds, or invalid value, an incomplete `{ id, collection }` reference, a reference not found among the resolved items provided by the host application (e.g. item deleted from the catalogue, unauthorised, or failed to load upstream) or lacking any visualisation, a panel outside the active layout, an unknown basemap, or a visualisation that has become incompatible with the retained items of a panel never triggers a blocking error: the system automatically applies the corresponding fallback rule (default value, automatic framing on the global footprint, or default visualisation of the first remaining item). The user is notified of discrepancies and errors within the component.
+* **Non-blocking tolerance policy**: all fields of the provided state are optional. A missing, out-of-bounds, or invalid value, an incomplete `{ id, collection }` reference, a reference not found among the resolved items provided by the host application (e.g. item deleted from the catalogue, unauthorised, or failed to load upstream) or lacking any visualisation, a panel outside the active layout, an unknown basemap, or a visualisation that has become incompatible with the retained items of a panel never triggers a blocking error: the system automatically applies the corresponding fallback rule (default value, automatic framing on the global footprint, or default visualisation of the first remaining item). The user is notified of discrepancies and errors within the component.
 
 ---

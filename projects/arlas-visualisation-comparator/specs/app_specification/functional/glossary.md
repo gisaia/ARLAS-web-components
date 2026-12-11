@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- |
 | **Item** | Core Domain | Elementary Earth observation data unit characterised at minimum by its identifier, geographic footprint, acquisition date/time (expressed in UTC), and constellation, complemented by descriptive metadata depending on the sensor or collection (e.g. sensor, cloud cover, polarisation). | Do not use "image", "scene", "product", or "feature" interchangeably. |
 | **Visualisation** | Imagery / Rendering | Parameterised cartographic imagery rendering applied to an item (e.g. True Color, False Color IR, NDVI/NDWI spectral indices), independent of its underlying delivery format. | Do not use "layer", "style", or "band combination" interchangeably. |
-| **Group** | Core Domain | Set of items assigned to the same panel (forming a geographic mosaic if contiguous or an overlaid stack if overlapping). The group is visualised in a single panel. | Do not use "collection", "cluster", or "bucket" interchangeably. |
+| **Group** | Core Domain | One or more items assigned to the same panel (forming a geographic mosaic if contiguous or an overlaid stack if overlapping). The group is visualised in a single panel. | Do not use "set", "collection", "cluster", or "bucket" interchangeably. |
 | **Panel** | Comparison | Autonomous cartographic viewport displaying a group of items sharing the same visualisation and continuously synchronised with the other panels. | Do not use "pane", "view", "map", or "window" interchangeably. |
 | **Swipe** | Comparison Mode | Visual comparison mode with 2 panels superimposed within the same frame, separated by a movable vertical handle revealing Panel 1 on the left and Panel 2 on the right. | Do not use "curtain", "slider", or "split view" interchangeably. |
 
