@@ -5,11 +5,11 @@
 
 ## Context
 
-"Swipe" mode (FR-09, FR-10) superimposes `P1` (on the left) and `P2` (on the right) within the same frame separated by a vertical handle initialised at 50%, while fully preserving groups, visualisations, headers, and legends when switching back and forth with "Side-by-side" mode. Two approaches were evaluated: implementing superimposition and CSS clipping (`clip-path`) across two panel components, or relying on the dedicated `maplibre-gl-swipe` library (MIT licence).
+"Swipe" mode superimposes `P1` (on the left) and `P2` (on the right) within the same frame separated by a vertical handle initialised at 50%, while fully preserving groups, visualisations, and unified corner overlays (headers and attached optional legends) when switching back and forth with "Side-by-side" mode. Two approaches were evaluated: implementing superimposition and CSS clipping (`clip-path`) across two panel components, or relying on the dedicated `maplibre-gl-swipe` library (MIT licence).
 
 ## Decision
 
-Delegate map clipping and the interactive handle to `maplibre-gl-swipe` configured in *headless* mode (with its native layer selection panel and control button hidden), attached to panel `P1`'s map while `P1` and `P2`'s headers and legends are projected into an unclipped overlay.
+Delegate map clipping and the interactive handle to `maplibre-gl-swipe` configured in *headless* mode (with its native layer selection panel and control button hidden), attached to panel `P1`'s map while `P1` and `P2`'s unified corner overlays (headers and attached optional user-toggleable legends) are projected into an unclipped overlay (anchored top-left for `P1` and top-right for `P2`).
 
 ## Consequences
 

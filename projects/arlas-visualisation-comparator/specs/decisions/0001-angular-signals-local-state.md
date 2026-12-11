@@ -5,7 +5,7 @@
 
 ## Context
 
-The comparison view runs full-screen in a standalone manner, agnostic of the calling application (FR-01). It orchestrates numerous interdependent synchronous derivations (item groups per panel, union and retention/recalculation of visualisations, time range calculation computed exclusively from items rendered on the map, incompatibility and error badges, Comparison State export) and targets Angular 21 with *zoneless* compatibility. Evaluated alternatives included an external global store (such as NgRx) or shared services based on RxJS `BehaviorSubject`.
+The comparison view runs full-screen in a standalone manner, agnostic of the calling application. It orchestrates numerous interdependent synchronous derivations (item groups per panel, union and retention/recalculation of visualisations, time range calculation computed exclusively from items rendered on the map, incompatibility and error badges, Comparison State export) and targets Angular 21 with *zoneless* compatibility. Evaluated alternatives included an external global store (such as NgRx) or shared services based on RxJS `BehaviorSubject`.
 
 ## Decision
 
