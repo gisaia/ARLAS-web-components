@@ -1,5 +1,7 @@
 # Change Log
 
+## [v28.3.3](https://github.com/gisaia/ARLAS-web-components/tree/v28.3.3) (2026-12-14)
+
 ## [v28.3.1](https://github.com/gisaia/ARLAS-web-components/tree/v28.3.1) (2026-12-14)
 
 ## [v28.3.0](https://github.com/gisaia/ARLAS-web-components/tree/v28.3.0) (2026-12-14)
