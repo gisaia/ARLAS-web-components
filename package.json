@@ -1,6 +1,6 @@
 {
   "name": "arlas-web-components-demo",
-  "version": "28.3.1",
+  "version": "28.2.0",
   "license": "Apache-2.0",
   "publishConfig": {
     "tag": "28.3.x"
