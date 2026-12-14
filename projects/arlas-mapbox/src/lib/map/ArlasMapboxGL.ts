@@ -217,7 +217,7 @@ export class ArlasMapboxGL extends AbstractArlasMapGL {
       if (b) {
         visualisationsSets.visualisations.get(vs).forEach(l => {
           const layer = this._mapProvider.getLayer(l) as ArlasAnyLayer;
-          if (layer.minzoom <= this.zoom && this.zoom <= layer.maxzoom) {
+          if (layer && layer.minzoom <= this.zoom && this.zoom <= layer.maxzoom) {
             visibleLayers.add(l);
           }
         });
