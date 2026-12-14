@@ -2,6 +2,9 @@
   "name": "arlas-web-components-demo",
   "version": "28.3.0",
   "license": "Apache-2.0",
+  "publishConfig": {
+    "tag": "28.3.x"
+  },
   "workspaces": [
     "projects/arlas-components",
     "projects/arlas-map",
