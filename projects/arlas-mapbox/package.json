@@ -25,7 +25,6 @@
     "rxjs": "^7.4.0"
   },
   "dependencies": {
-    "arlas-map": "28.3.3",
     "mapbox-gl": "^1.6.1",
     "tslib": "^2.3.0"
   }
