@@ -1,5 +1,21 @@
 # Change Log
 
+## [v28.3.1](https://github.com/gisaia/ARLAS-web-components/tree/v28.3.1) (2026-12-14)
+
+## [v28.3.0](https://github.com/gisaia/ARLAS-web-components/tree/v28.3.0) (2026-12-14)
+
+## [v29.0.3](https://github.com/gisaia/ARLAS-web-components/tree/v29.0.3) (2026-11-03)
+
+## [v29.0.2](https://github.com/gisaia/ARLAS-web-components/tree/v29.0.2) (2026-11-03)
+
+## [v29.0.1](https://github.com/gisaia/ARLAS-web-components/tree/v29.0.1) (2026-11-03)
+
+## [v29.0.0](https://github.com/gisaia/ARLAS-web-components/tree/v29.0.0) (2026-10-12)
+
+**New stuff:**
+
+- Add missing `before` argument to addLayer submethods [\#978](https://github.com/gisaia/ARLAS-web-components/issues/978) [[MAP](https://github.com/gisaia/ARLAS-web-components/labels/MAP)]
+
 ## [v28.2.0](https://github.com/gisaia/ARLAS-web-components/tree/v28.2.0) (2026-09-10)
 
 ## [v28.1.0](https://github.com/gisaia/ARLAS-web-components/tree/v28.1.0) (2026-07-03)
