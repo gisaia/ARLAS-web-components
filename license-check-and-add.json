@@ -6,6 +6,8 @@
     "*",
     "*.yml",
     "**/*.md",
+    "**/*.feature",
+    "**/.features-gen/**",
     "**/*.svg",
     "**/*.spec.ts",
     "**/*.html",
