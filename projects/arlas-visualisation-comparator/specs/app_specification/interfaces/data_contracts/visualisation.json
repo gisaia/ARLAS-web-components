@@ -1,0 +1,13 @@
+{
+    "name": "True Color (B04/B03/B02)",
+    "description": "Natural color RGB composite using red, green, and blue spectral bands.",
+    "default": true,
+    "dataGroups": [
+        {
+            "name": "sentinel-2-rgb",
+            "protocol": "cog",
+            "visualisationUrl": "https://titiler-prod-241518656215.europe-west1.run.app/cog/tiles/WebMercatorQuad/{z}/{x}/{y}@1x?url=https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/VM/2026/11/S2B_36LVM_20261106_0_L2A/TCI.tif&tilesize=512",
+            "filters": []
+        }
+    ]
+}

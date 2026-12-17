@@ -1,0 +1,10 @@
+{
+    "terrain": {
+        "enable": true,
+        "source": {
+            "type": "raster-dem",
+            "url": "https://tiles.mapterhorn.com/tilejson.json"
+        },
+        "exaggeration": 3
+    }
+}
