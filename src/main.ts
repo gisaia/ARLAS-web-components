@@ -30,6 +30,7 @@ import { AwcCollectionService, AwcColorGeneratorLoader, BaseCollectionService, C
 import { AppComponent } from './app/app.component';
 import { CalendarTimelineDemoComponent } from './app/calendar-timeline-demo/calendar-timeline-demo.component';
 import { CogVisualisationComponent } from './app/cog-visualisation/cog-visualisation.component';
+import { ComparatorDemoComponent } from './app/comparator-demo/comparator-demo.component';
 import { DonutDemoComponent } from './app/donut-demo/donut-demo.component';
 import { HistogramDemoComponent } from './app/histogram-demo/histogram-demo.component';
 import { LayerLegendDemoComponent } from './app/layer-legend/layer-legend-demo.component';
@@ -51,7 +52,8 @@ const routes: Routes = [
   { path: 'wmts-layer-manager', component: WmtsLayerManagerDemoComponent },
   { path: 'multi-collection', component: MetricsTableDemoComponent },
   { path: 'cog-visualisation', component: CogVisualisationComponent },
-  { path: 'layer-legend', component: LayerLegendDemoComponent }
+  { path: 'layer-legend', component: LayerLegendDemoComponent },
+  { path: 'comparator-demo', component: ComparatorDemoComponent }
 ];
 
 

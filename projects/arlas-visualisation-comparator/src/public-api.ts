@@ -21,3 +21,4 @@
  */
 
 export const COMPARATOR_LIBRARY_NAME = 'arlas-visualisation-comparator';
+export * from './lib/models/contracts.model';

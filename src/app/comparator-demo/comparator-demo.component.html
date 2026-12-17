@@ -1,0 +1,45 @@
+@if (!isComparatorOpen()) {
+  <section class="comparator-host-panel" data-testid="comparator-host-panel">
+    <header class="host-header">
+      <div>
+        <h1>Visualisation Comparator Demo Host</h1>
+        <p class="subtitle">Preset: <strong>{{ selectedPreset() }}</strong></p>
+      </div>
+      <button
+        mat-flat-button
+        color="primary"
+        type="button"
+        data-testid="open-comparator-btn"
+        (click)="openComparator()"
+      >
+        Open
+      </button>
+    </header>
+  </section>
+} @else {
+  <div
+    class="comparator-fullscreen-shell"
+    data-testid="comparator-fullscreen"
+    role="application"
+    aria-label="Visualisation Comparator"
+  >
+    <header class="comparator-shell-bar">
+      <div class="shell-title">
+        <strong>ARLAS Visualisation Comparator</strong>
+        <span>Scenario: {{ selectedPreset() }}</span>
+      </div>
+      <button
+        mat-flat-button
+        color="warn"
+        type="button"
+        data-testid="close-comparator-btn"
+        (click)="closeComparator()"
+      >
+        Close
+      </button>
+    </header>
+    <main class="comparator-shell-body">
+      <p>Comparator full-screen container ready.</p>
+    </main>
+  </div>
+}
