@@ -112,6 +112,14 @@ The test suite has three layers:
   - **`0%` opacity and synchronised radiometric hover:** Check real DOM and visual legend values across panels at the same time.
   - **Export and reopen from `ComparisonState`:** Export the full state, pass it as input, and restore the exact layout, assignments, opacity, and camera.
   - **CSS encapsulation and themes:** Check that no styles leak to the host application (including non-Angular `maplibre-gl-swipe` DOM) in light and dark themes. Use targeted style rules so checks stay fast.
+- **Demo Application Modes and Host Controls (`/comparator-demo`):**
+  - **Fixtures Mode (default in CI):** Select deterministic presets with `?scenario=...`. Serve or intercept styles, tiles, and thumbnails locally with zero external network calls.
+  - **Live Mode (optional for dev and QA):** Load real STAC URLs, basemap catalogues, and visualisation definitions from local configuration. Do not commit private endpoints.
+  - **Required host controls:**
+    - *Open* and *Close* actions to enter and leave the full-screen comparison view.
+    - Exported `ComparisonState` JSON view and *Reopen with exported state* action to check round-trip state restore.
+    - Light and dark theme switch (as specified in `specs/app_specification/technical/requirements.md`).
+    - Refresh token simulation control to check dynamic authentication header updates.
 
 ---
 
