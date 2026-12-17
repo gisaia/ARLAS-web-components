@@ -1,0 +1,28 @@
+{
+  "name": "arlas-visualisation-comparator",
+  "version": "29.0.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gisaia/ARLAS-web-components.git"
+  },
+  "author": "gisaia",
+  "peerDependencies": {
+    "@angular/animations": "^21.2.20",
+    "@angular/cdk": "^21.2.14",
+    "@angular/common": "^21.2.20",
+    "@angular/compiler": "^21.2.20",
+    "@angular/core": "^21.2.20",
+    "@angular/forms": "^21.2.20",
+    "@angular/material": "^21.2.14",
+    "@angular/platform-browser": "^21.2.20",
+    "@angular/router": "^21.2.20",
+    "@ngx-translate/core": "^17.0.0",
+    "arlas-web-components": "^29.0.3",
+    "maplibre-gl": "^6.6.0",
+    "rxjs": "^7.4.0"
+  },
+  "dependencies": {
+    "maplibre-gl-swipe": "^0.14.1",
+    "tslib": "^2.3.0"
+  }
+}

@@ -276,6 +276,52 @@
           }
         }
       }
+    },
+    "arlas-visualisation-comparator": {
+      "projectType": "library",
+      "root": "projects/arlas-visualisation-comparator",
+      "sourceRoot": "projects/arlas-visualisation-comparator/src",
+      "prefix": "arlas",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/arlas-visualisation-comparator/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/arlas-visualisation-comparator/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/arlas-visualisation-comparator/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "watch": false,
+            "tsConfig": "projects/arlas-visualisation-comparator/tsconfig.spec.json",
+            "include": [
+              "../tests/integration/**/*.spec.ts",
+              "../tests/integration/**/*.test.ts"
+            ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "eslintConfig": "eslint.config.mjs",
+            "lintFilePatterns": [
+              "projects/arlas-visualisation-comparator/src/**/*.spec.ts",
+              "projects/arlas-visualisation-comparator/src/**/*.d.ts",
+              "projects/arlas-visualisation-comparator/src/**/*.ts",
+              "projects/arlas-visualisation-comparator/tests/**/*.ts"
+            ]
+          }
+        }
+      }
     }
   },
   "schematics": {
