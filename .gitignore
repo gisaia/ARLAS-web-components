@@ -8,8 +8,7 @@
 /typedoc_docs
 /target
 # dependencies
-/node_modules
-
+**/node_modules/
 # IDEs and editors
 /.idea
 .project
@@ -41,6 +40,9 @@ testem.log
 # e2e
 /e2e/*.js
 /e2e/*.map
+**/.features-gen/
+**/playwright-report/
+**/test-results/
 
 # System Files
 .DS_Store

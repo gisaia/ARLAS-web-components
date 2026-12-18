@@ -49,7 +49,8 @@ export class AppComponent implements OnInit {
     '/wmts-layer-manager',
     '/multi-collection',
     '/cog-visualisation',
-    '/layer-legend'
+    '/layer-legend',
+    '/comparator-demo'
   ];
 
   public constructor(private readonly translate: TranslateService, private readonly router: Router) {
@@ -62,7 +63,8 @@ export class AppComponent implements OnInit {
 
   public ngOnInit(): void {
     this.router.events.subscribe(() => {
-      this.activeLinkIndex = this.navLinks.indexOf(this.router.url);
+      const pathOnly = this.router.url.split('?')[0];
+      this.activeLinkIndex = this.navLinks.indexOf(pathOnly);
     });
   }
 

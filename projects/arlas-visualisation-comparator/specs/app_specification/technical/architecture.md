@@ -144,3 +144,9 @@ stateDiagram-v2
 * **Non-blocking tolerance policy**: all fields of the provided state are optional. A missing, out-of-bounds, or invalid value, an incomplete `{ id, collection }` reference, a reference not found among the resolved items provided by the host application (e.g. item deleted from the catalogue, unauthorised, or failed to load upstream) or lacking any visualisation, a panel outside the active layout, an unknown basemap, or a visualisation that has become incompatible with the retained items of a panel never triggers a blocking error: the system automatically applies the corresponding fallback rule (default value, automatic framing on the global footprint, or default visualisation of the first remaining item). The user is notified of discrepancies and errors within the component.
 
 ---
+
+## 4. Development & Verification Demo Application
+
+* **Host integration route**: during development and automated `@e2e` verification, the comparator is mounted inside the monorepo demo application (`arlas-web-components-demo`) on the `/comparator-demo` route.
+* **Strict boundary enforcement**: acting as a host caller, the demo application resolves STAC item URLs, configures the basemap and 3D terrain catalogues, and supplies pre-resolved visualisation definitions to build the `VisualisableItem[]` input list. The `arlas-visualisation-comparator` library never queries or fetches STAC catalogues on its own.
+* **Test harness modes & controls**: demo operating modes (*Fixtures* vs. *Live*) and host verification controls are defined in [`testing_strategy.md`](../../validation_and_testing/testing_strategy.md).

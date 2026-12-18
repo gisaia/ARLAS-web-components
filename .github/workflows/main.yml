@@ -14,6 +14,16 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Check changed files
+        uses: dorny/paths-filter@15192bc058cc28a13dbf6cde61f19e18988b7af6 # v3
+        id: changes
+        with:
+          filters: |
+            comparator:
+              - 'projects/arlas-visualisation-comparator/**'
+              - 'projects/arlas-components/**'
+              - 'src/app/comparator-demo/**'
+
       - name: Use Node 24
         uses: actions/setup-node@v6
         with:
@@ -33,6 +43,9 @@ jobs:
         run: npm audit --audit-level=high --omit=dev
       - name: Lint
         run: npm run lint
+      - name: Lint comparator
+        if: steps.changes.outputs.comparator == 'true'
+        run: npm run lint-comparator
       - name: License check
         run: npm run license-check
       - name: Build components
@@ -43,5 +56,17 @@ jobs:
         run: npm run build-maplibre
       - name: Build arlas-mapbox
         run: npm run build-mapbox
+      - name: Build arlas-visualisation-comparator
+        if: steps.changes.outputs.comparator == 'true'
+        run: npm run build-comparator
       - name: Test
         run: npm run test
+      - name: Test comparator (unit & integration)
+        if: steps.changes.outputs.comparator == 'true'
+        run: npm run test-comparator:vitest
+      - name: Install Playwright Chromium
+        if: steps.changes.outputs.comparator == 'true'
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Test comparator (e2e)
+        if: steps.changes.outputs.comparator == 'true'
+        run: npm run test-comparator:e2e

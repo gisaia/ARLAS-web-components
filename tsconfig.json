@@ -19,6 +19,10 @@
         "./projects/arlas-maplibre/src/public-api.ts",
         "./dist/arlas-maplibre"
       ],
+      "arlas-visualisation-comparator": [
+        "./projects/arlas-visualisation-comparator/src/public-api.ts",
+        "./dist/arlas-visualisation-comparator"
+      ],
       "arlas-d3": [
         "./node_modules/arlas-d3"
       ],
