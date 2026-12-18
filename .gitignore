@@ -8,8 +8,7 @@
 /typedoc_docs
 /target
 # dependencies
-/node_modules
-projects/arlas-visualisation-comparator/node_modules/
+**/node_modules/
 # IDEs and editors
 /.idea
 .project
