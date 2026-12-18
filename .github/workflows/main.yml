@@ -44,6 +44,7 @@ jobs:
       - name: Lint
         run: npm run lint
       - name: Lint comparator
+        if: steps.changes.outputs.comparator == 'true'
         run: npm run lint-comparator
       - name: License check
         run: npm run license-check
@@ -56,6 +57,7 @@ jobs:
       - name: Build arlas-mapbox
         run: npm run build-mapbox
       - name: Build arlas-visualisation-comparator
+        if: steps.changes.outputs.comparator == 'true'
         run: npm run build-comparator
       - name: Test
         run: npm run test
