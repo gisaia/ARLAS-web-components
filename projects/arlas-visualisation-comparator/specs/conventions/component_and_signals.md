@@ -23,3 +23,9 @@ This catalog convention applies when developing Angular frontend applications.
 - **Angular Signals:** Use `signal()`, `computed()`, and `effect()` for reactive local component state.
 - **Inputs & Outputs:** Prefer signal-based inputs (`input()`, `input.required()`) and outputs (`output()`).
 - **OnPush Change Detection:** Set `changeDetection: ChangeDetectionStrategy.OnPush` on all components.
+
+---
+
+## 3. Styling & CSS Conventions
+
+- **BEM Naming:** All CSS/SCSS classes must follow the **BEM** (Block, Element, Modifier) convention (`block__element--modifier`) to match existing ARLAS web components projects.

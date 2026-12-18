@@ -17,25 +17,25 @@
  * under the License.
  */
 
-.comparator-host-panel {
+.comparator-host {
   padding: 24px;
   max-width: 960px;
   margin: 0 auto;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__subtitle {
+    margin: 4px 0 0;
+    opacity: 0.78;
+  }
 }
 
-.host-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-
-.subtitle {
-  margin: 4px 0 0;
-  opacity: 0.78;
-}
-
-.comparator-fullscreen-shell {
+.comparator-shell {
   position: fixed;
   inset: 0;
   z-index: 2000;
@@ -43,24 +43,24 @@
   color: #1a1f24;
   display: flex;
   flex-direction: column;
-}
 
-.comparator-shell-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 20px;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
-  gap: 16px;
-}
+  &__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+    gap: 16px;
+  }
 
-.shell-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-.comparator-shell-body {
-  flex: 1;
-  padding: 20px;
+  &__body {
+    flex: 1;
+    padding: 20px;
+  }
 }

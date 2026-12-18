@@ -1,9 +1,9 @@
 @if (!isComparatorOpen()) {
-  <section class="comparator-host-panel" data-testid="comparator-host-panel">
-    <header class="host-header">
+  <section class="comparator-host" data-testid="comparator-host-panel">
+    <header class="comparator-host__header">
       <div>
         <h1>Visualisation Comparator Demo Host</h1>
-        <p class="subtitle">Preset: <strong>{{ selectedPreset() }}</strong></p>
+        <p class="comparator-host__subtitle">Preset: <strong>{{ selectedPreset() }}</strong></p>
       </div>
       <button
         mat-flat-button
@@ -18,13 +18,13 @@
   </section>
 } @else {
   <div
-    class="comparator-fullscreen-shell"
+    class="comparator-shell"
     data-testid="comparator-fullscreen"
     role="application"
     aria-label="Visualisation Comparator"
   >
-    <header class="comparator-shell-bar">
-      <div class="shell-title">
+    <header class="comparator-shell__bar">
+      <div class="comparator-shell__title">
         <strong>ARLAS Visualisation Comparator</strong>
         <span>Scenario: {{ selectedPreset() }}</span>
       </div>
@@ -38,7 +38,7 @@
         Close
       </button>
     </header>
-    <main class="comparator-shell-body">
+    <main class="comparator-shell__body">
       <p>Comparator full-screen container ready.</p>
     </main>
   </div>
